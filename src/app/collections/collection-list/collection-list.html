@@ -1,0 +1,67 @@
+<div class="row g-4">
+  <div class="col-md-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3 class="mb-0">Коллекции ({{ collections().length }})</h3>
+      <button type="button" class="btn btn-warning fw-semibold" (click)="createNewCollection()">
+        + Новая коллекция
+      </button>
+    </div>
+
+    <div class="mb-3">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Поиск по названию..."
+        [ngModel]="searchQuery()"
+        (ngModelChange)="searchQuery.set($event)"
+      />
+    </div>
+
+    @if (errorMessage()) {
+      <div class="alert alert-danger py-2">{{ errorMessage() }}</div>
+    }
+
+    @if (loading()) {
+      <div class="text-muted py-3">Загрузка коллекций...</div>
+    } @else {
+      <ul class="list-group shadow-sm">
+        @for (col of filteredCollections(); track col._id ?? $index) {
+          <li
+            class="list-group-item list-group-item-action collection-item"
+            (click)="selectCollection(col)"
+            [class.active]="selectedCollection()?._id === col._id && !!col._id"
+          >
+            <div class="d-flex justify-content-between align-items-center">
+              <strong>{{ col.name }}</strong>
+              <span class="badge text-bg-dark">{{ col.floor_price }} TON</span>
+            </div>
+            <div class="small mt-1 d-flex justify-content-between opacity-75">
+              <span>Supply: {{ col.supply }}</span>
+              <span>
+                @if (col.is_new) {
+                  <span class="badge text-bg-success me-1">NEW</span>
+                }
+                @if (col.is_premarket) {
+                  <span class="badge text-bg-secondary">Premarket</span>
+                }
+              </span>
+            </div>
+          </li>
+        } @empty {
+          <li class="list-group-item text-muted text-center py-4">
+            Список коллекций пуст. Нажмите «+ Новая коллекция».
+          </li>
+        }
+      </ul>
+    }
+  </div>
+
+  <div class="col-md-7">
+    <app-collection-details
+      [collection]="selectedCollection()"
+      (created)="addCollection($event)"
+      (updated)="updateCollection($event)"
+      (deleted)="deleteCollection($event)"
+    ></app-collection-details>
+  </div>
+</div>

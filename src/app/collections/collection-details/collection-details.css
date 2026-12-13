@@ -1,0 +1,6 @@
+.preview-img {
+  max-height: 120px;
+  object-fit: contain;
+  background: #f8f9fa;
+  padding: 6px;
+}

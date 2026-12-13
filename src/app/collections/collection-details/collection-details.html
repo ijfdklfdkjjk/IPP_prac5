@@ -1,0 +1,157 @@
+@if (formCollection(); as col) {
+  <div class="card shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center bg-white">
+      @if (col._id) {
+        <h4 class="mb-0">Детали коллекции</h4>
+        <span class="badge text-bg-secondary">ID: {{ col._id }}</span>
+      } @else {
+        <h4 class="mb-0">Новая коллекция</h4>
+      }
+    </div>
+
+    <div class="card-body">
+      @if (errorMessage()) {
+        <div class="alert alert-danger py-2">{{ errorMessage() }}</div>
+      }
+
+      @if (col.photo_url) {
+        <div class="text-center mb-3">
+          <img [src]="col.photo_url" [alt]="col.name" class="preview-img rounded border" />
+        </div>
+      }
+
+      <form>
+        <div class="mb-3">
+          <label for="colName" class="form-label">Название коллекции (name)</label>
+          <input
+            id="colName"
+            type="text"
+            class="form-control"
+            name="name"
+            [(ngModel)]="col.name"
+            placeholder="Например: Heroic Helmet"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="colShortName" class="form-label">Короткое имя (short_name)</label>
+          <input
+            id="colShortName"
+            type="text"
+            class="form-control"
+            name="short_name"
+            [(ngModel)]="col.short_name"
+            placeholder="Например: heroichelmet"
+          />
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-4">
+            <label for="colFloor" class="form-label">Floor Price (TON)</label>
+            <input
+              id="colFloor"
+              type="number"
+              step="0.01"
+              class="form-control"
+              name="floor_price"
+              [(ngModel)]="col.floor_price"
+            />
+          </div>
+          <div class="col-md-4">
+            <label for="colVolume" class="form-label">Объём 24ч (TON)</label>
+            <input
+              id="colVolume"
+              type="number"
+              step="0.01"
+              class="form-control"
+              name="day_volume"
+              [(ngModel)]="col.day_volume"
+            />
+          </div>
+          <div class="col-md-4">
+            <label for="colSupply" class="form-label">Тираж (Supply)</label>
+            <input
+              id="colSupply"
+              type="number"
+              class="form-control"
+              name="supply"
+              [(ngModel)]="col.supply"
+            />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="colPhoto" class="form-label">URL изображения (опционально)</label>
+          <input
+            id="colPhoto"
+            type="url"
+            class="form-control"
+            name="photo_url"
+            [(ngModel)]="col.photo_url"
+            placeholder="https://storage.portal-market.com/..."
+          />
+        </div>
+
+        <div class="d-flex gap-4 mb-4">
+          <div class="form-check">
+            <input
+              id="colIsNew"
+              type="checkbox"
+              class="form-check-input"
+              name="is_new"
+              [(ngModel)]="col.is_new"
+            />
+            <label for="colIsNew" class="form-check-label">Новая коллекция (is_new)</label>
+          </div>
+
+          <div class="form-check">
+            <input
+              id="colIsPremarket"
+              type="checkbox"
+              class="form-check-input"
+              name="is_premarket"
+              [(ngModel)]="col.is_premarket"
+            />
+            <label for="colIsPremarket" class="form-check-label">Премаркет (is_premarket)</label>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2">
+          @if (!col._id) {
+            <button
+              type="button"
+              class="btn btn-primary"
+              [disabled]="saving()"
+              (click)="createCollection(col)"
+            >
+              Создать коллекцию
+            </button>
+          } @else {
+            <button
+              type="button"
+              class="btn btn-info text-white"
+              [disabled]="saving()"
+              (click)="updateCollection(col)"
+            >
+              Обновить коллекцию
+            </button>
+            <button
+              type="button"
+              class="btn btn-danger"
+              [disabled]="saving()"
+              (click)="deleteCollection(col._id)"
+            >
+              Удалить коллекцию
+            </button>
+          }
+        </div>
+      </form>
+    </div>
+  </div>
+} @else {
+  <div class="card shadow-sm">
+    <div class="card-body text-muted text-center py-5">
+      Выберите коллекцию из списка слева или нажмите <strong>«Новая коллекция»</strong>.
+    </div>
+  </div>
+}
